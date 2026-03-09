@@ -1,0 +1,203 @@
+<!-- File: views/welcome.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VisionSpeak - Welcome</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f5f5;
+      overflow: hidden;
+    }
+
+    .navbar {
+      background-color: #fff;
+      padding: 15px 40px;
+      color: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .navbar h1 {
+      font-size: 1.8em;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar h1 img {
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      background-color: #fff;
+      margin-right: 12px;
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links a {
+      color: #000;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 1em;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .background {
+      background-image: url('/static/images/bg.jpg');
+      background-size: cover;
+      background-position: center;
+      height: calc(100vh - 70px);
+      position: relative;
+    }
+
+    .start-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: rgba(255, 255, 255, 0.3);
+      padding: 30px;
+      width: 420px;
+      border: 1.5px solid #000;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      animation: openBox 1.3s ease-out forwards, float 4s ease-in-out infinite;
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes openBox {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+      }
+      70% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-10px); }
+    }
+
+    .start-box h2 {
+      font-size: 2em;
+      margin-bottom: 15px;
+      color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .start-box h2 img {
+      width: 30px;
+      margin-left: 10px;
+    }
+
+    .start-box p {
+      font-size: 1.05em;
+      color: #111;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .get-started-btn {
+      text-decoration: none;
+      background-color: #000;
+      color: #fff;
+      padding: 10px 22px;
+      font-size: 1em;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+    }
+
+    .get-started-btn:hover {
+      background-color: #222;
+      transform: scale(1.05);
+    }
+
+    /* Flip-out animation */
+    @keyframes flipOut {
+      0% {
+        transform: translate(-50%, -50%) rotateY(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) rotateY(90deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🔳 Navbar -->
+  <div class="navbar">
+    <h1>
+      <img src="/static/images/logof.jpg" alt="VisionSpeak Logo" />
+      VisionSpeak
+    </h1>
+    <div class="nav-links">
+      <a href="/home">Home</a>
+      <a href="/login">Log in / Sign up</a>
+    </div>
+  </div>
+
+  <!-- 🌫️ Welcome Section -->
+  <div class="background">
+    <div class="start-box" id="welcomeBox">
+      <h2>
+        Welcome to VisionSpeak
+        <img src="https://cdn-icons-png.flaticon.com/512/2842/2842507.png" alt="Eye and Audio Icon" />
+      </h2>
+      <p>
+        VisionSpeak empowers the visually impaired<br>
+        with intelligent vision and voice.<br>
+        It transforms text into human-like speech<br>
+        and keeps users safe with smart detection.<br>
+        💡 VisionSpeak: Where AI meets empathy.
+      </p>
+      <a href="#" class="get-started-btn" onclick="handleRedirect()">Get Started ➔</a>
+    </div>
+  </div>
+
+  <script>
+    function handleRedirect() {
+      const box = document.getElementById("welcomeBox");
+
+      // Add flip animation
+      box.style.animation = "flipOut 0.8s forwards";
+
+      // Redirect after animation
+      setTimeout(() => {
+        window.location.href = "/login";
+      }, 700);
+    }
+  </script>
+</body>
+</html>

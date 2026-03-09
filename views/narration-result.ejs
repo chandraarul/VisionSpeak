@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= translations.narrationTitle %> - Result</title>
+  <style>
+    body,html {
+      height:100%;
+      margin:0;
+      font-family:'Segoe UI', sans-serif;
+      background: url('/static/images/signup1.jpg') no-repeat center center/cover;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+    .result-card {
+      background:#fff;
+      border-radius:20px;
+      padding:40px;
+      width:100%;
+      max-width:750px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.15);
+      animation:fadeIn 0.6s ease-in-out;
+    }
+    h2 { text-align:center; margin-bottom:20px; font-size:1.8rem; font-weight:700; color:#2c3e50; }
+    .audio-box { text-align:center; margin:25px 0; }
+    audio { width:100%; max-width:500px; border-radius:8px; }
+    .badges { text-align:center; margin-bottom:20px; }
+    .badge {
+      display:inline-block; margin: 0 8px; padding:6px 14px;
+      border-radius:12px; font-weight:600; font-size:0.9rem;
+      background:#f0f0f0; color:#333;
+    }
+    .warning {
+      background:#ffe6e6; color:#b00020;
+      font-size:0.9rem; margin:10px 0; padding:6px 14px;
+      border-radius:8px; display:inline-block;
+    }
+    h4 { margin-top:20px; margin-bottom:10px; color:#2c3e50; }
+    pre {
+      background:#f9f9f9; border-radius:12px; padding:15px;
+      max-height:250px; overflow:auto; color:#333; font-size:0.95rem; white-space:pre-wrap;
+    }
+    .buttons { display:flex; justify-content:space-between; margin-top:25px; gap:12px; }
+    .btn {
+      flex:1; text-align:center; padding:12px; border-radius:12px;
+      text-decoration:none; font-weight:600; color:#fff; transition:all 0.3s ease;
+    }
+    .btn-back { background: linear-gradient(135deg,#ff6a00,#ee0979); }
+    .btn-home { background: linear-gradient(135deg,#00c6ff,#0072ff); }
+    .btn:hover { transform:translateY(-2px); opacity:0.95; }
+    @keyframes fadeIn { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:translateY(0);} }
+  </style>
+</head>
+<body>
+  <div class="result-card">
+    <h2><%= translations.narrationTitle %> Result</h2>
+
+    <!-- 🎵 Audio Player -->
+    <div class="audio-box">
+      <audio controls>
+        <source src="<%= audioFile %>" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+      <p><strong>▶ Play Narration</strong></p>
+    </div>
+
+    <!-- 👩‍🦰 Voice & Tone Info -->
+    <div class="badges">
+      <span class="badge">Voice: <%= voice %></span>
+      <span class="badge">Tone: <%= tone %></span>
+    </div>
+
+    <!-- ⚠️ Truncation Notice -->
+    <% if (truncated) { %>
+      <div class="warning">
+        ⚠️ Text was too long, only first 4900 characters converted.
+      </div>
+    <% } %>
+
+    <!-- 📖 Extracted Text Preview -->
+    <h4>Extracted Text:</h4>
+    <pre><%= extractedText %></pre>
+
+    <!-- 🔘 Buttons -->
+    <div class="buttons">
+      <a href="/narration" class="btn btn-back">⬅ Back</a>
+      <a href="/home" class="btn btn-home">🏠 Home</a>
+    </div>
+  </div>
+</body>
+</html>

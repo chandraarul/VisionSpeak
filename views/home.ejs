@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home - VisionSpeak</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('/static/images/home.jpg') no-repeat center center/cover;
+    }
+
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      backdrop-filter: blur(6px);
+    }
+
+    .navbar h1 {
+      font-size: 1.8em;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar h1 img {
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      margin-right: 12px;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { text-decoration: none; font-size: 1.3em; color: #000; }
+    .nav-links a:hover { opacity: 0.7; }
+    .nav-links i { font-size: 1.4em; }
+
+    .profile { position: relative; }
+    .profile-popup {
+      position: absolute; top: 45px; right: 0;
+      background: white; padding: 15px; border-radius: 8px;
+      border: 1px solid #ccc; box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      display: none; width: 250px; z-index: 1000;
+    }
+    .profile:hover .profile-popup { display: block; }
+    .profile-popup p { margin: 5px 0; color: #111; word-wrap: break-word; }
+    .profile-popup p b { color: #000; }
+
+    .page-title {
+      text-align: center; margin-top: 50px; font-size: 2em; color: #000;
+      background-color: rgba(255, 255, 255, 0.6);
+      display: inline-block; padding: 10px 25px; border-radius: 10px;
+      backdrop-filter: blur(4px);
+    }
+
+    .features {
+      display: flex; justify-content: center; gap: 30px;
+      margin-top: 50px; flex-wrap: wrap; padding: 0 20px;
+    }
+    .feature-box {
+      background-color: rgba(255, 255, 255, 0.35);
+      width: 280px; padding: 25px 20px;
+      border: 1.5px solid #000; border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      text-align: center; backdrop-filter: blur(5px);
+    }
+    .feature-box h3 { font-size: 1.4em; margin-bottom: 15px; color: #000; }
+    .feature-box p { font-size: 1em; color: #111; margin-bottom: 20px; }
+    .feature-box button {
+      padding: 10px 20px; background-color: #000; color: #fff;
+      border: none; border-radius: 6px; font-size: 1em;
+      cursor: pointer; transition: 0.3s ease;
+    }
+    .feature-box button:hover { background-color: #222; transform: scale(1.05); }
+  </style>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- 🔳 Navbar -->
+  <div class="navbar">
+    <h1>
+      <img src="/static/images/logo.png" alt="VisionSpeak Logo" />
+      VisionSpeak
+    </h1>
+    <div class="nav-links">
+      <a href="/home" title="Home"><i class="fas fa-home"></i></a>
+      <a href="/about" title="About"><i class="fas fa-info-circle"></i></a>
+      <div class="profile">
+        <a href="#" title="Profile"><i class="fas fa-user"></i></a>
+        <div class="profile-popup">
+          <p><b>Name:</b> <%= name %></p>
+          <p><b>Email:</b> <%= email %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🏠 Title -->
+  <div style="text-align: center;">
+    <div class="page-title">
+      <%= translations.welcome %>
+    </div>
+  </div>
+
+  <!-- 🧹 Feature Boxes -->
+  <div class="features">
+    <!-- 📌 My Voice -->
+    <div class="feature-box">
+      <h3><%= translations.myVoiceTitle %></h3>
+      <p><%= translations.myVoiceDesc %></p>
+      <button onclick="window.location.href='/voice-selection'"><%= translations.myVoiceBtn %></button>
+    </div>
+
+    <!-- 📖 Narration Engine -->
+    <div class="feature-box">
+      <h3><%= translations.narrationTitle %></h3>
+      <p><%= translations.narrationDesc %></p>
+      <button onclick="window.location.href='/narration'"><%= translations.narrationBtn %></button>
+    </div>
+
+    <!-- 👁️‍🗨️ Sense View -->
+    <div class="feature-box">
+      <h3><%= translations.senseViewTitle %></h3>
+      <p><%= translations.senseViewDesc %></p>
+      <a href="/senseview"><button><%= translations.senseViewBtn %></button></a>
+    </div>
+  </div>
+
+</body>
+</html>

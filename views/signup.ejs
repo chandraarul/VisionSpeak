@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign Up - VisionSpeak</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: url('/static/images/signup1.jpg') no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ✅ Navigation Bar */
+    .navbar {
+      background-color: #fff;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      height: 70px;
+    }
+
+    .navbar h1 {
+      font-size: 1.8em;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar h1 img {
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      margin-right: 12px;
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links a {
+      color: #000;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 1em;
+      font-weight: 500;
+    }
+
+    .nav-links img {
+      width: 24px;
+      height: 24px;
+      vertical-align: middle;
+    }
+
+    .form-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 30px;
+    }
+
+    .form-box {
+      background-color: rgba(255, 255, 255, 0.3);
+      padding: 35px;
+      width: 340px; /* ✅ Slightly smaller */
+      border-radius: 10px;
+      border: 1.5px solid #000;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      backdrop-filter: blur(6px);
+      text-align: center;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      font-size: 1em;
+    }
+
+    button {
+      background: #000;
+      color: #fff;
+      border: none;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: #222;
+      transform: scale(1.05);
+    }
+
+    a {
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Navigation Bar -->
+  <div class="navbar">
+    <h1>
+      <img src="/static/images/logof.jpg" alt="VisionSpeak Logo" />
+      VisionSpeak
+    </h1>
+    <div class="nav-links">
+      <a href="/welcome" title="Home">
+        <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Home Icon" />
+      </a>
+    </div>
+  </div>
+
+  <!-- ✅ Signup Form Container -->
+  <div class="form-wrapper">
+    <div class="form-box">
+      <h2>Create Your VisionSpeak Account</h2>
+      <form action="/signup" method="POST">
+        <input type="text" name="name" placeholder="Full Name" required />
+        <input type="email" name="email" placeholder="Email Address" required />
+        <input type="password" name="password" placeholder="Create Password" required />
+        <button type="submit">Sign Up</button>
+      </form>
+      <p>Already have an account? <a href="/login">Log in</a></p>
+    </div>
+  </div>
+
+</body>
+</html>

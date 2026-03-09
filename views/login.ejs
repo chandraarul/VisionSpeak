@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login - VisionSpeak</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: url('/static/images/login1.jpg') no-repeat center center/cover;
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ✅ EXACTLY copied from welcome.ejs */
+    .navbar {
+      background-color: #fff;
+      padding: 15px 40px;
+      color: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      height: auto;
+    }
+
+    .navbar h1 {
+      font-size: 1.8em;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar h1 img {
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      background-color: #fff;
+      margin-right: 12px;
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links a {
+      color: #000;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 1em;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .home-icon {
+      width: 24px;
+      height: 24px;
+      vertical-align: middle;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      width: 360px;
+      padding: 35px;
+      background-color: rgba(255,255,255,0.3);
+      border-radius: 10px;
+      border: 1.5px solid #000;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      opacity: 0;
+      transform: rotateY(90deg);
+      transition: transform 0.8s ease, opacity 0.8s ease;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+    }
+
+    button {
+      background-color: #000;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body onload="animateLoginBox()">
+
+  <!-- ✅ SAME NAVBAR AS welcome.ejs -->
+  <div class="navbar">
+    <h1>
+      <img src="/static/images/logof.jpg" alt="VisionSpeak Logo" />
+      VisionSpeak
+    </h1>
+    <div class="nav-links">
+      <a href="/home" title="Home">
+        <img class="home-icon" src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Home Icon" />
+      </a>
+    </div>
+  </div>
+
+  <!-- 🔐 Login Box -->
+  <div class="container">
+    <div class="login-box" id="loginBox">
+      <h2>Welcome Back</h2>
+      <form action="/login" method="POST">
+        <input type="email" name="email" placeholder="Email address" required />
+        <input type="password" name="password" placeholder="Password" required />
+        <button type="submit">Log In</button>
+      </form>
+      <p>Don't have an account? <a href="/signup">Sign up</a></p>
+    </div>
+  </div>
+
+  <script>
+    function animateLoginBox() {
+      const box = document.getElementById("loginBox");
+      setTimeout(() => {
+        box.style.opacity = "1";
+        box.style.transform = "rotateY(0deg)";
+      }, 100);
+    }
+  </script>
+</body>
+</html>

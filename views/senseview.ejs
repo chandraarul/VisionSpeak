@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sense View</title>
+
+  <!-- ✅ Font Awesome -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    body { margin: 0; background: #000; color: #fff; text-align: center; }
+    video, canvas { position: absolute; top: 0; left: 0; }
+    #objectName {
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.6); padding: 10px 20px; border-radius: 8px;
+      font-size: 1.2rem;
+    }
+    #startBtn {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      padding: 10px 20px; font-size: 1rem; border: none;
+      border-radius: 8px; background: #28a745; color: white;
+      cursor: pointer; z-index: 1000;
+    }
+  </style>
+
+  <!-- TensorFlow + COCO-SSD -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.20.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+</head>
+<body>
+  <video id="video" width="640" height="480" autoplay muted></video>
+  <canvas id="canvas" width="640" height="480"></canvas>
+  <div id="objectName">
+    <i class="fas fa-eye"></i> Detecting...
+  </div>
+  <button id="startBtn">Start Detection</button>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const objectNameDiv = document.getElementById('objectName');
+
+    let lastSpoken = '';
+    const ignoreList = ["sink"]; // 🚫 filter out objects you don’t want
+
+    function speak(text){
+      if(text !== lastSpoken){  
+        const utter = new SpeechSynthesisUtterance(`${text} detected`);
+        speechSynthesis.speak(utter);
+        lastSpoken = text;
+      }
+    }
+
+    function startDetection(){
+      startBtn.style.display = "none"; // hide button once clicked
+
+      // Start webcam
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => video.srcObject = stream);
+
+      // Load model
+      cocoSsd.load().then(model => {
+        detectFrame(model);
+      });
+    }
+
+    function detectFrame(model){
+      model.detect(video).then(predictions => {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(video,0,0,canvas.width,canvas.height);
+
+        if(predictions.length > 0){
+          // Pick the most confident object
+          let best = predictions.reduce((a,b) => (a.score > b.score ? a : b));
+
+          if(best.score > 0.6 && !ignoreList.includes(best.class)){
+            // Draw bounding box
+            ctx.beginPath();
+            ctx.rect(...best.bbox);
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'lime';
+            ctx.fillStyle = 'lime';
+            ctx.stroke();
+            ctx.fillText(`${best.class} (${Math.round(best.score*100)}%)`,
+                         best.bbox[0], best.bbox[1] > 10 ? best.bbox[1]-5 : 10);
+
+            // Update UI + Speak
+            objectNameDiv.innerHTML =
+              `<i class="fas fa-bullseye"></i> ${best.class} (${Math.round(best.score*100)}%)`;
+            speak(best.class);
+          } else {
+            objectNameDiv.innerHTML = '<i class="fas fa-eye-slash"></i> No valid object detected';
+          }
+
+        } else {
+          objectNameDiv.innerHTML = '<i class="fas fa-eye-slash"></i> No object detected';
+        }
+
+        requestAnimationFrame(()=>detectFrame(model));
+      });
+    }
+
+    // ✅ Only start after user click (fixes browser speech block)
+    startBtn.addEventListener("click", startDetection);
+  </script>
+</body>
+</html>
