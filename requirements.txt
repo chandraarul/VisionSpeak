@@ -1,0 +1,19 @@
+# VisionSpeak ML Server Dependencies
+# Python 3.8+
+
+# Core ML frameworks
+torch>=2.0.0
+transformers>=4.30.0
+numpy>=1.24.0
+
+# Flask server
+Flask>=3.0.0
+flask-cors>=4.0.0
+
+# Enhanced OCR (optional, for better PDF/image extraction)
+pytesseract>=0.3.10
+PyMuPDF>=1.23.0
+Pillow>=9.5.0
+
+# Utilities
+python-dotenv>=1.0.0

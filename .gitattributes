@@ -1,0 +1,14 @@
+# Auto detect text files
+* text=auto
+
+# JS files use LF
+*.js text eol=lf
+
+# JSON files use LF
+*.json text eol=lf
+
+# Shell scripts must use LF
+*.sh text eol=lf
+
+# Windows batch files use CRLF
+*.bat text eol=crlf

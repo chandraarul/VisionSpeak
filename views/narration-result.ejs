@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title><%= translations.narrationTitle %> - Result</title>
+  <title><%= (translations && translations.narrationTitle) ? translations.narrationTitle : "Narration Result" %></title>
   <style>
     body,html {
       height:100%;
@@ -56,7 +56,7 @@
 </head>
 <body>
   <div class="result-card">
-    <h2><%= translations.narrationTitle %> Result</h2>
+    <h2><%= (translations && translations.narrationTitle) ? translations.narrationTitle : "" %> Result</h2>
 
     <!-- 🎵 Audio Player -->
     <div class="audio-box">

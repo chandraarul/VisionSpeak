@@ -6,3 +6,62 @@ visionspeak-472706-89230264961e.json
 trainedmodels/emoX/
 trainedmodels/textX/
 trainedmodels/toneX/
+a.txt
+
+# Ignore all markdown files
+*.md
+
+# But keep README.md
+!README.md
+
+
+# Dependencies
+node_modules/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Generated files & Logs
+ml_server.log
+*.log
+
+# Runtime outputs - Audio
+public/audio/
+public/output*.mp3
+public/*.mp3
+public/*.wav
+
+# User uploads
+uploads/
+
+# Test & sample files
+a.txt
+test_*.py
+test-*.txt
+ocr_test.png
+sample narration.txt
+multi char stry.txt
+multicharstrypdf.pdf
+narration.jpg
+strybk.jpeg
+output.mp3
+output-*.mp3
+
+# IDE & OS files
+.DS_Store
+.vscode/
+.idea/
+*.code-workspace
+
+# Optional: Generated documentation
+HEALTH_CHECK.sh (keep if it's a startup script)
+
+node_modules/
+uploads/
+audio/
+*.log
+*.mp3
+*.wav
+*.tmp
+.DS_Store
